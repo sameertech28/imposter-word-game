@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+:root {
+    --felt-bg: radial-gradient(circle, #1a472a 0%, #0d2a19 100%);
+    --gold: #d4af37;
+    --gold-bright: #f9e27d;
+    --text: #ffffff;
+    --card-bg: #ffffff;
+    --card-text: #333333;
+    --accent: #e74c3c;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--felt-bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Landing Page */
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    padding: 2rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+}
+
+.card-panel {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    margin: 1rem 0;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, var(--gold), var(--gold-bright));
+    color: #1a472a;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.input-field {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 50px;
+    border: 2px solid var(--gold);
+    background: rgba(0,0,0,0.3);
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* LOBBY */
+.player-list {
+    list-style: none;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.player-item {
+    background: rgba(255,255,255,0.05);
+    padding: 0.8rem 1.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--gold);
+}
+
+.room-code-badge {
+    font-size: 2.5rem;
+    color: var(--gold-bright);
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin: 1rem 0;
+}
+
+/* GAME BOARD */
+.game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+/* Round indicator - top center, no box */
+.round-indicator {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.round-indicator span {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    text-shadow: 0 0 20px rgba(212,175,55,0.5);
+}
+
+.round-indicator div {
+    color: var(--gold-bright);
+    font-weight: 800;
+    font-size: 1rem;
+    margin-top: 0.3rem;
+}
+
+.player-corner {
+    width: 160px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.player-corner.active {
+    border: 2px solid transparent;
+    background: linear-gradient(#1a472a, #1a472a) padding-box,
+                linear-gradient(90deg, #d4af37, #f9e27d, #d4af37) border-box;
+    background-size: 200% 100%;
+    animation: neonFlow 2s linear infinite;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+@keyframes neonFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+.clue-reveal-item {
+    background: var(--gold);
+    color: #1a472a;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: cluePopFade 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes cluePopFade {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.corner-tl { position: absolute; top: 2rem; left: 2rem; }
+.corner-tr { position: absolute; top: 2rem; right: 2rem; }
+.corner-bl { position: absolute; bottom: 2rem; left: 2rem; }
+.corner-br { position: absolute; bottom: 2rem; right: 2rem; }
+
+.hand-area {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.my-card {
+    background: var(--card-bg);
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    padding: 1.2rem;
+    width: 350px;
+    color: var(--card-text);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+/* Central Clue Board (Black Rectangle) */
+.clue-board-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    min-height: 200px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 2rem;
+    justify-content: center;
+    align-content: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.clue-reveal-item {
+    background: var(--gold);
+    color: #1a472a;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    animation: cluePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes cluePop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.clue-bubble {
+    background: #f0f0f0;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: #1a472a;
+}
+
+.hidden { display: none !important; }
+
+/* Voting */
+.vote-btn {
+    background: var(--accent);
+    color: white;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPOSTER | The Ultimate Word Deduction Game</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="A thrilling social deduction party game. Find the imposter using clever word clues! Play with friends for free online.">
+    <meta name="keywords" content="imposter game, word game, social deduction, party game, multiplayer game">
+    <meta name="author" content="Imposter Game Team">
+    
+    <!-- Social Media Preview Tags (Open Graph) -->
+    <meta property="og:title" content="IMPOSTER - Word Deduction Game">
+    <meta property="og:description" content="Can you spot the imposter? Join the room and start the word battle!">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SETUP SCREENS -->
+    <div id="setup-screen" class="screen">
+        <h1>IMPOSTER</h1>
+        
+        <div id="landing-panel" class="card-panel">
+            <button id="btn-show-create" class="btn btn-primary">Create Room</button>
+            <button id="btn-show-join" class="btn btn-primary">Join Room</button>
+        </div>
+
+        <div id="create-panel" class="card-panel hidden">
+            <h2>New Game</h2>
+            <input type="text" id="create-nickname" class="input-field" placeholder="Enter Nickname" maxlength="12">
+            <button id="btn-do-create" class="btn btn-primary">Generate Code</button>
+            <button class="btn-back" style="color: white; margin-top: 1rem; cursor: pointer;">← Back</button>
+        </div>
+
+        <div id="join-panel" class="card-panel hidden">
+            <h2>Join Game</h2>
+            <input type="text" id="join-nickname" class="input-field" placeholder="Enter Nickname" maxlength="12">
+            <input type="text" id="join-code" class="input-field" placeholder="6-Digit Code" maxlength="6" style="text-transform: uppercase;">
+            <button id="btn-do-join" class="btn btn-primary">Join Room</button>
+            <button class="btn-back" style="color: white; margin-top: 1rem; cursor: pointer;">← Back</button>
+        </div>
+    </div>
+
+    <!-- LOBBY SCREEN -->
+    <div id="lobby-screen" class="screen hidden">
+        <h1>LOBBY</h1>
+        <div class="card-panel">
+            <p>Room Code</p>
+            <div id="display-code" class="room-code-badge">------</div>
+            
+            <div style="text-align: left; margin-top: 1rem;">
+                <p style="color: var(--gold);">Players (<span id="player-count">0</span>):</p>
+                <ul id="player-list" class="player-list"></ul>
+            </div>
+
+            <!-- Admin Controls -->
+            <div id="admin-controls" class="hidden">
+                <div style="margin: 1rem 0;">
+                    <label>Category:</label>
+                    <select id="select-category" class="input-field" style="margin-top: 0.5rem;">
+                        <option value="Nature">Nature</option>
+                        <option value="Animals">Animals</option>
+                        <option value="Movies">Movies</option>
+                        <option value="Food">Food</option>
+                        <option value="Technology">Technology</option>
+                    </select>
+                </div>
+                <div style="margin: 1rem 0;">
+                    <label>Rounds:</label>
+                    <select id="select-rounds" class="input-field" style="margin-top: 0.5rem;">
+                        <option value="2">2 Rounds</option>
+                        <option value="3" selected>3 Rounds</option>
+                        <option value="4">4 Rounds</option>
+                        <option value="5">5 Rounds</option>
+                    </select>
+                </div>
+                <button id="btn-start-game" class="btn btn-primary">Start Game</button>
+            </div>
+
+            <!-- Player View -->
+            <div id="player-view" class="hidden">
+                <p style="margin-top: 2rem; color: var(--gold-bright);">Waiting for host to start...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="game-container hidden">
+        <!-- Round indicator at top center -->
+        <div class="round-indicator">
+            <span id="round-number">1</span>
+            <div id="game-timer"></div>
+        </div>
+
+        <!-- Winner overlay -->
+        <div id="winner-reveal" class="hidden" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <h1 id="winner-text" style="font-size:4rem;color:var(--gold-bright);">INNOCENTS WIN</h1>
+            <button id="btn-rematch" class="btn btn-primary" style="margin-top:2rem;width:300px;">Play Again</button>
+        </div>
+
+        <!-- Central Clue Board -->
+        <div id="clue-board-center" class="clue-board-center"></div>
+
+        <!-- Countdown Overlay -->
+        <div id="countdown-overlay" class="hidden" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; align-items: center; justify-content: center;">
+            <h1 id="countdown-number" style="font-size: 10rem; color: var(--gold-bright);">5</h1>
+        </div>
+
+        <!-- Corners -->
+        <div id="corner-tl" class="player-corner corner-tl">
+            <div class="name">Player 1</div>
+            <div class="clue-bubble hidden"></div>
+            <button class="vote-btn hidden">VOTE</button>
+        </div>
+        <div id="corner-tr" class="player-corner corner-tr">
+            <div class="name">Player 2</div>
+            <div class="clue-bubble hidden"></div>
+            <button class="vote-btn hidden">VOTE</button>
+        </div>
+        <div id="corner-bl" class="player-corner corner-bl">
+            <div class="name">Player 3</div>
+            <div class="clue-bubble hidden"></div>
+            <button class="vote-btn hidden">VOTE</button>
+        </div>
+        <div id="corner-br" class="player-corner corner-br">
+            <div class="name">Player 4</div>
+            <div class="clue-bubble hidden"></div>
+            <button class="vote-btn hidden">VOTE</button>
+        </div>
+
+        <!-- Bottom Hand -->
+        <div class="hand-area">
+            <div class="my-card">
+                <div id="secret-word-container">
+                    <p style="font-size: 0.7rem; color: #666; margin-bottom: 0.2rem;">MY CARD (KEEP PRIVATE)</p>
+                    <div id="my-secret-word" style="font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem;">...</div>
+                    <button id="btn-hide-word" style="font-size: 0.7rem; cursor: pointer; background: #eee; border: 1px solid #ccc; padding: 2px 8px; border-radius: 4px;">Hide Word</button>
+                </div>
+                
+                <div id="clue-input-area" class="hidden" style="margin-top: 1rem;">
+                    <input type="text" id="clue-input" class="input-field" style="margin-bottom: 0.5rem;" placeholder="Your turn! Enter clue" maxlength="20">
+                    <button id="btn-submit-clue" class="btn btn-primary" style="margin: 0; padding: 0.5rem;">Submit Clue</button>
+                </div>
+                <div id="clue-submitted-msg" class="hidden" style="color: #1a472a; font-weight: 600; margin-top: 1rem;">Clue Sent! Waiting...</div>
+                <div id="wait-turn-msg" style="color: #999; font-size: 0.8rem; margin-top: 0.5rem;">Waiting for your turn...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
