@@ -26,20 +26,7 @@ A high-fidelity, social deduction party game built with Node.js and Socket.io. P
 - **Backend**: Node.js, Express.
 - **Real-time**: Socket.io.
 
-## 📦 Installation & Local Setup
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/sameertech28/imposter-word-game.git
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the server:
-   ```bash
-   node server.js
-   ```
-4. Open your browser at `http://localhost:3000`.
+
 
 ## 🌐 Hosting
 This game is ready to be hosted for free on platforms like **Render**, **Heroku**, or **Railway**.
