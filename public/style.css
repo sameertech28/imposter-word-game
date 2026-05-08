@@ -197,10 +197,17 @@ h1 {
     100% { transform: scale(1); opacity: 1; }
 }
 
-.corner-tl { position: absolute; top: 2rem; left: 2rem; }
-.corner-tr { position: absolute; top: 2rem; right: 2rem; }
-.corner-bl { position: absolute; bottom: 2rem; left: 2rem; }
-.corner-br { position: absolute; bottom: 2rem; right: 2rem; }
+.side-column-left, .side-column-right {
+    position: absolute;
+    top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    z-index: 5;
+}
+
+.side-column-left { left: 2rem; }
+.side-column-right { right: 2rem; }
 
 .hand-area {
     position: absolute;
@@ -229,7 +236,8 @@ h1 {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 800px;
+    width: 90%;
+    max-width: 750px;
     min-height: 200px;
     background: rgba(0,0,0,0.7);
     backdrop-filter: blur(10px);

@@ -250,26 +250,23 @@ socket.on('errorMsg', (msg) => alert(msg));
 
 // --- HELPERS ---
 function setupGameBoard(players) {
-    const corners = ['tl', 'tr', 'bl', 'br'];
-    
-    // Hide all corners first
-    corners.forEach(c => {
-        const el = document.querySelector(`.corner-${c}`);
+    // Hide all slots first
+    for (let i = 0; i < 12; i++) {
+        const el = document.getElementById(`player-slot-${i}`);
         if (el) {
             el.classList.add('hidden');
-            el.dataset.playerId = ''; // Clear old ID
+            el.dataset.playerId = ''; 
         }
-    });
+    }
 
     players.forEach((p, i) => {
-        if (i < 4) {
-            const cornerKey = corners[i];
-            const el = document.querySelector(`.corner-${cornerKey}`);
+        if (i < 12) {
+            const el = document.getElementById(`player-slot-${i}`);
             if (el) {
                 el.classList.remove('hidden');
                 el.dataset.playerId = p.id;
                 el.querySelector('.name').innerText = p.name;
-                el.querySelector('.clue-bubble').innerText = ''; // Remove dots
+                el.querySelector('.clue-bubble').innerText = ''; 
                 el.querySelector('.clue-bubble').classList.add('hidden');
                 
                 const vBtn = el.querySelector('.vote-btn');

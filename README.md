@@ -15,6 +15,7 @@ A high-fidelity, social deduction party game built with Node.js and Socket.io. P
 
 ## 🚀 Features
 - **Real-time Gameplay**: Powered by Socket.io for instant turn updates.
+- **Up to 12 Players**: Re-engineered UI supporting 2 to 12 players in dynamic side columns.
 - **250+ Words**: Massive word bank across 5 categories (Nature, Animals, Movies, Food, Technology).
 - **Cinematic UI**: Glassmorphism design with Neon Flow animations for active turns.
 - **Smart Turn Logic**: Automatic 60-second timers and clockwise turn wrapping.
