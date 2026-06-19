@@ -58,6 +58,18 @@ const wordBank = {
         "ios": { hint: "phone" }, "wifi": { hint: "signal" }, "bluetooth": { hint: "blue" }, "5g": { hint: "fast" }, "fiber": { hint: "glass" },
         "satellite": { hint: "space" }, "telescope": { hint: "lens" }, "microscope": { hint: "cell" }, "laser": { hint: "beam" }, "dna": { hint: "gene" },
         "atom": { hint: "small" }, "electron": { hint: "charge" }, "proton": { hint: "plus" }, "neutron": { hint: "neutral" }, "quark": { hint: "deep" }
+    },
+    Places: {
+        "usa": { hint: "eagle" }, "canada": { hint: "maple" }, "mexico": { hint: "taco" }, "brazil": { hint: "amazon" }, "argentina": { hint: "tango" },
+        "uk": { hint: "tea" }, "france": { hint: "paris" }, "germany": { hint: "berlin" }, "italy": { hint: "rome" }, "spain": { hint: "madrid" },
+        "russia": { hint: "moscow" }, "china": { hint: "wall" }, "japan": { hint: "tokyo" }, "india": { hint: "delhi" }, "australia": { hint: "sydney" },
+        "egypt": { hint: "pyramid" }, "southafrica": { hint: "safari" }, "nigeria": { hint: "lagos" }, "kenya": { hint: "lion" }, "morocco": { hint: "sahara" },
+        "greece": { hint: "athens" }, "turkey": { hint: "istanbul" }, "thailand": { hint: "bangkok" }, "vietnam": { hint: "hanoi" }, "korea": { hint: "seoul" },
+        "indonesia": { hint: "bali" }, "philippines": { hint: "manila" }, "singapore": { hint: "lion" }, "malaysia": { hint: "twins" }, "newzealand": { hint: "kiwi" },
+        "peru": { hint: "lima" }, "colombia": { hint: "coffee" }, "chile": { hint: "andes" }, "cuba": { hint: "cigar" }, "jamaica": { hint: "reggae" },
+        "sweden": { hint: "ikea" }, "norway": { hint: "fjords" }, "finland": { hint: "sauna" }, "denmark": { hint: "lego" }, "switzerland": { hint: "alps" },
+        "ireland": { hint: "dublin" }, "portugal": { hint: "lisbon" }, "netherlands": { hint: "tulips" }, "belgium": { hint: "waffles" }, "austria": { hint: "vienna" },
+        "poland": { hint: "warsaw" }, "ukraine": { hint: "kyiv" }, "saudiarabia": { hint: "oil" }, "uae": { hint: "dubai" }, "israel": { hint: "jerusalem" }
     }
 };
 
